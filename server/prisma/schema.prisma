@@ -13,6 +13,11 @@ enum WorkspaceType {
   FREELANCER
 }
 
+enum SubscriptionPlan {
+  FREE
+  PRO
+}
+
 enum WorkspaceRole {
   OWNER
   STAFF
@@ -33,6 +38,9 @@ model User {
   memberships      WorkspaceMember[]
   refreshTokens    RefreshToken[]
   verificationOtps EmailVerificationOtp[]
+
+  plan          SubscriptionPlan @default(FREE)
+proExpiresAt  DateTime?
 
   @@map("users")
 }

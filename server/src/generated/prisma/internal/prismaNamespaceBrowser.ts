@@ -83,7 +83,9 @@ export const UserScalarFieldEnum = {
   googleId: 'googleId',
   emailVerifiedAt: 'emailVerifiedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  plan: 'plan',
+  proExpiresAt: 'proExpiresAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

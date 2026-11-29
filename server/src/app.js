@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import { env } from "./config/env.js";
 
 import authRoutes from "./routes/auth.routes.js";
+import workspaceRoutes from "./routes/workspace.routes.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
@@ -33,5 +34,6 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 app.use('/api/v1/auth', authRoutes);
+app.use("/api/v1/workspaces", workspaceRoutes);
 
 export default app;

@@ -17,6 +17,14 @@ export const WorkspaceType = {
 export type WorkspaceType = (typeof WorkspaceType)[keyof typeof WorkspaceType]
 
 
+export const SubscriptionPlan = {
+  FREE: 'FREE',
+  PRO: 'PRO'
+} as const
+
+export type SubscriptionPlan = (typeof SubscriptionPlan)[keyof typeof SubscriptionPlan]
+
+
 export const WorkspaceRole = {
   OWNER: 'OWNER',
   STAFF: 'STAFF'
