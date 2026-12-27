@@ -200,6 +200,10 @@ export type WorkspaceWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Workspace"> | Date | string
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   members?: Prisma.WorkspaceMemberListRelationFilter
+  financeWallets?: Prisma.FinanceWalletListRelationFilter
+  financeCategories?: Prisma.FinanceCategoryListRelationFilter
+  financeTransactions?: Prisma.FinanceTransactionListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
 }
 
 export type WorkspaceOrderByWithRelationInput = {
@@ -212,6 +216,10 @@ export type WorkspaceOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   creator?: Prisma.UserOrderByWithRelationInput
   members?: Prisma.WorkspaceMemberOrderByRelationAggregateInput
+  financeWallets?: Prisma.FinanceWalletOrderByRelationAggregateInput
+  financeCategories?: Prisma.FinanceCategoryOrderByRelationAggregateInput
+  financeTransactions?: Prisma.FinanceTransactionOrderByRelationAggregateInput
+  tasks?: Prisma.TaskOrderByRelationAggregateInput
 }
 
 export type WorkspaceWhereUniqueInput = Prisma.AtLeast<{
@@ -227,6 +235,10 @@ export type WorkspaceWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Workspace"> | Date | string
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   members?: Prisma.WorkspaceMemberListRelationFilter
+  financeWallets?: Prisma.FinanceWalletListRelationFilter
+  financeCategories?: Prisma.FinanceCategoryListRelationFilter
+  financeTransactions?: Prisma.FinanceTransactionListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
 }, "id">
 
 export type WorkspaceOrderByWithAggregationInput = {
@@ -264,6 +276,10 @@ export type WorkspaceCreateInput = {
   updatedAt?: Date | string
   creator: Prisma.UserCreateNestedOneWithoutWorkspacesInput
   members?: Prisma.WorkspaceMemberCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutWorkspaceInput
 }
 
 export type WorkspaceUncheckedCreateInput = {
@@ -275,6 +291,10 @@ export type WorkspaceUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutWorkspaceInput
 }
 
 export type WorkspaceUpdateInput = {
@@ -286,6 +306,10 @@ export type WorkspaceUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.UserUpdateOneRequiredWithoutWorkspacesNestedInput
   members?: Prisma.WorkspaceMemberUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type WorkspaceUncheckedUpdateInput = {
@@ -297,6 +321,10 @@ export type WorkspaceUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type WorkspaceCreateManyInput = {
@@ -433,6 +461,62 @@ export type WorkspaceUpdateOneRequiredWithoutMembersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutMembersInput, Prisma.WorkspaceUpdateWithoutMembersInput>, Prisma.WorkspaceUncheckedUpdateWithoutMembersInput>
 }
 
+export type WorkspaceCreateNestedOneWithoutTasksInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutTasksInput, Prisma.WorkspaceUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutTasksInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+}
+
+export type WorkspaceUpdateOneRequiredWithoutTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutTasksInput, Prisma.WorkspaceUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutTasksInput
+  upsert?: Prisma.WorkspaceUpsertWithoutTasksInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutTasksInput, Prisma.WorkspaceUpdateWithoutTasksInput>, Prisma.WorkspaceUncheckedUpdateWithoutTasksInput>
+}
+
+export type WorkspaceCreateNestedOneWithoutFinanceWalletsInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceWalletsInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceWalletsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutFinanceWalletsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+}
+
+export type WorkspaceUpdateOneRequiredWithoutFinanceWalletsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceWalletsInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceWalletsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutFinanceWalletsInput
+  upsert?: Prisma.WorkspaceUpsertWithoutFinanceWalletsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutFinanceWalletsInput, Prisma.WorkspaceUpdateWithoutFinanceWalletsInput>, Prisma.WorkspaceUncheckedUpdateWithoutFinanceWalletsInput>
+}
+
+export type WorkspaceCreateNestedOneWithoutFinanceCategoriesInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceCategoriesInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceCategoriesInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutFinanceCategoriesInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+}
+
+export type WorkspaceUpdateOneRequiredWithoutFinanceCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceCategoriesInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceCategoriesInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutFinanceCategoriesInput
+  upsert?: Prisma.WorkspaceUpsertWithoutFinanceCategoriesInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutFinanceCategoriesInput, Prisma.WorkspaceUpdateWithoutFinanceCategoriesInput>, Prisma.WorkspaceUncheckedUpdateWithoutFinanceCategoriesInput>
+}
+
+export type WorkspaceCreateNestedOneWithoutFinanceTransactionsInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceTransactionsInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceTransactionsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutFinanceTransactionsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+}
+
+export type WorkspaceUpdateOneRequiredWithoutFinanceTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceTransactionsInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceTransactionsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutFinanceTransactionsInput
+  upsert?: Prisma.WorkspaceUpsertWithoutFinanceTransactionsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutFinanceTransactionsInput, Prisma.WorkspaceUpdateWithoutFinanceTransactionsInput>, Prisma.WorkspaceUncheckedUpdateWithoutFinanceTransactionsInput>
+}
+
 export type WorkspaceCreateWithoutCreatorInput = {
   id?: string
   name: string
@@ -441,6 +525,10 @@ export type WorkspaceCreateWithoutCreatorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.WorkspaceMemberCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutWorkspaceInput
 }
 
 export type WorkspaceUncheckedCreateWithoutCreatorInput = {
@@ -451,6 +539,10 @@ export type WorkspaceUncheckedCreateWithoutCreatorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutWorkspaceInput
 }
 
 export type WorkspaceCreateOrConnectWithoutCreatorInput = {
@@ -500,6 +592,10 @@ export type WorkspaceCreateWithoutMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   creator: Prisma.UserCreateNestedOneWithoutWorkspacesInput
+  financeWallets?: Prisma.FinanceWalletCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutWorkspaceInput
 }
 
 export type WorkspaceUncheckedCreateWithoutMembersInput = {
@@ -510,6 +606,10 @@ export type WorkspaceUncheckedCreateWithoutMembersInput = {
   creatorId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  financeWallets?: Prisma.FinanceWalletUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutWorkspaceInput
 }
 
 export type WorkspaceCreateOrConnectWithoutMembersInput = {
@@ -536,6 +636,10 @@ export type WorkspaceUpdateWithoutMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.UserUpdateOneRequiredWithoutWorkspacesNestedInput
+  financeWallets?: Prisma.FinanceWalletUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type WorkspaceUncheckedUpdateWithoutMembersInput = {
@@ -546,6 +650,298 @@ export type WorkspaceUncheckedUpdateWithoutMembersInput = {
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  financeWallets?: Prisma.FinanceWalletUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceCreateWithoutTasksInput = {
+  id?: string
+  name: string
+  type: $Enums.WorkspaceType
+  currency?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator: Prisma.UserCreateNestedOneWithoutWorkspacesInput
+  members?: Prisma.WorkspaceMemberCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceUncheckedCreateWithoutTasksInput = {
+  id?: string
+  name: string
+  type: $Enums.WorkspaceType
+  currency?: string
+  creatorId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceCreateOrConnectWithoutTasksInput = {
+  where: Prisma.WorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutTasksInput, Prisma.WorkspaceUncheckedCreateWithoutTasksInput>
+}
+
+export type WorkspaceUpsertWithoutTasksInput = {
+  update: Prisma.XOR<Prisma.WorkspaceUpdateWithoutTasksInput, Prisma.WorkspaceUncheckedUpdateWithoutTasksInput>
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutTasksInput, Prisma.WorkspaceUncheckedCreateWithoutTasksInput>
+  where?: Prisma.WorkspaceWhereInput
+}
+
+export type WorkspaceUpdateToOneWithWhereWithoutTasksInput = {
+  where?: Prisma.WorkspaceWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceUpdateWithoutTasksInput, Prisma.WorkspaceUncheckedUpdateWithoutTasksInput>
+}
+
+export type WorkspaceUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWorkspaceTypeFieldUpdateOperationsInput | $Enums.WorkspaceType
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneRequiredWithoutWorkspacesNestedInput
+  members?: Prisma.WorkspaceMemberUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceUncheckedUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWorkspaceTypeFieldUpdateOperationsInput | $Enums.WorkspaceType
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceCreateWithoutFinanceWalletsInput = {
+  id?: string
+  name: string
+  type: $Enums.WorkspaceType
+  currency?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator: Prisma.UserCreateNestedOneWithoutWorkspacesInput
+  members?: Prisma.WorkspaceMemberCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceUncheckedCreateWithoutFinanceWalletsInput = {
+  id?: string
+  name: string
+  type: $Enums.WorkspaceType
+  currency?: string
+  creatorId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceCreateOrConnectWithoutFinanceWalletsInput = {
+  where: Prisma.WorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceWalletsInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceWalletsInput>
+}
+
+export type WorkspaceUpsertWithoutFinanceWalletsInput = {
+  update: Prisma.XOR<Prisma.WorkspaceUpdateWithoutFinanceWalletsInput, Prisma.WorkspaceUncheckedUpdateWithoutFinanceWalletsInput>
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceWalletsInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceWalletsInput>
+  where?: Prisma.WorkspaceWhereInput
+}
+
+export type WorkspaceUpdateToOneWithWhereWithoutFinanceWalletsInput = {
+  where?: Prisma.WorkspaceWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceUpdateWithoutFinanceWalletsInput, Prisma.WorkspaceUncheckedUpdateWithoutFinanceWalletsInput>
+}
+
+export type WorkspaceUpdateWithoutFinanceWalletsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWorkspaceTypeFieldUpdateOperationsInput | $Enums.WorkspaceType
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneRequiredWithoutWorkspacesNestedInput
+  members?: Prisma.WorkspaceMemberUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceUncheckedUpdateWithoutFinanceWalletsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWorkspaceTypeFieldUpdateOperationsInput | $Enums.WorkspaceType
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceCreateWithoutFinanceCategoriesInput = {
+  id?: string
+  name: string
+  type: $Enums.WorkspaceType
+  currency?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator: Prisma.UserCreateNestedOneWithoutWorkspacesInput
+  members?: Prisma.WorkspaceMemberCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceUncheckedCreateWithoutFinanceCategoriesInput = {
+  id?: string
+  name: string
+  type: $Enums.WorkspaceType
+  currency?: string
+  creatorId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceCreateOrConnectWithoutFinanceCategoriesInput = {
+  where: Prisma.WorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceCategoriesInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceCategoriesInput>
+}
+
+export type WorkspaceUpsertWithoutFinanceCategoriesInput = {
+  update: Prisma.XOR<Prisma.WorkspaceUpdateWithoutFinanceCategoriesInput, Prisma.WorkspaceUncheckedUpdateWithoutFinanceCategoriesInput>
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceCategoriesInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceCategoriesInput>
+  where?: Prisma.WorkspaceWhereInput
+}
+
+export type WorkspaceUpdateToOneWithWhereWithoutFinanceCategoriesInput = {
+  where?: Prisma.WorkspaceWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceUpdateWithoutFinanceCategoriesInput, Prisma.WorkspaceUncheckedUpdateWithoutFinanceCategoriesInput>
+}
+
+export type WorkspaceUpdateWithoutFinanceCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWorkspaceTypeFieldUpdateOperationsInput | $Enums.WorkspaceType
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneRequiredWithoutWorkspacesNestedInput
+  members?: Prisma.WorkspaceMemberUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceUncheckedUpdateWithoutFinanceCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWorkspaceTypeFieldUpdateOperationsInput | $Enums.WorkspaceType
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceCreateWithoutFinanceTransactionsInput = {
+  id?: string
+  name: string
+  type: $Enums.WorkspaceType
+  currency?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator: Prisma.UserCreateNestedOneWithoutWorkspacesInput
+  members?: Prisma.WorkspaceMemberCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceUncheckedCreateWithoutFinanceTransactionsInput = {
+  id?: string
+  name: string
+  type: $Enums.WorkspaceType
+  currency?: string
+  creatorId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeWallets?: Prisma.FinanceWalletUncheckedCreateNestedManyWithoutWorkspaceInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedCreateNestedManyWithoutWorkspaceInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceCreateOrConnectWithoutFinanceTransactionsInput = {
+  where: Prisma.WorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceTransactionsInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceTransactionsInput>
+}
+
+export type WorkspaceUpsertWithoutFinanceTransactionsInput = {
+  update: Prisma.XOR<Prisma.WorkspaceUpdateWithoutFinanceTransactionsInput, Prisma.WorkspaceUncheckedUpdateWithoutFinanceTransactionsInput>
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutFinanceTransactionsInput, Prisma.WorkspaceUncheckedCreateWithoutFinanceTransactionsInput>
+  where?: Prisma.WorkspaceWhereInput
+}
+
+export type WorkspaceUpdateToOneWithWhereWithoutFinanceTransactionsInput = {
+  where?: Prisma.WorkspaceWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceUpdateWithoutFinanceTransactionsInput, Prisma.WorkspaceUncheckedUpdateWithoutFinanceTransactionsInput>
+}
+
+export type WorkspaceUpdateWithoutFinanceTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWorkspaceTypeFieldUpdateOperationsInput | $Enums.WorkspaceType
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneRequiredWithoutWorkspacesNestedInput
+  members?: Prisma.WorkspaceMemberUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceUncheckedUpdateWithoutFinanceTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWorkspaceTypeFieldUpdateOperationsInput | $Enums.WorkspaceType
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type WorkspaceCreateManyCreatorInput = {
@@ -565,6 +961,10 @@ export type WorkspaceUpdateWithoutCreatorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.WorkspaceMemberUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type WorkspaceUncheckedUpdateWithoutCreatorInput = {
@@ -575,6 +975,10 @@ export type WorkspaceUncheckedUpdateWithoutCreatorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeWallets?: Prisma.FinanceWalletUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeCategories?: Prisma.FinanceCategoryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type WorkspaceUncheckedUpdateManyWithoutCreatorInput = {
@@ -593,10 +997,18 @@ export type WorkspaceUncheckedUpdateManyWithoutCreatorInput = {
 
 export type WorkspaceCountOutputType = {
   members: number
+  financeWallets: number
+  financeCategories: number
+  financeTransactions: number
+  tasks: number
 }
 
 export type WorkspaceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | WorkspaceCountOutputTypeCountMembersArgs
+  financeWallets?: boolean | WorkspaceCountOutputTypeCountFinanceWalletsArgs
+  financeCategories?: boolean | WorkspaceCountOutputTypeCountFinanceCategoriesArgs
+  financeTransactions?: boolean | WorkspaceCountOutputTypeCountFinanceTransactionsArgs
+  tasks?: boolean | WorkspaceCountOutputTypeCountTasksArgs
 }
 
 /**
@@ -616,6 +1028,34 @@ export type WorkspaceCountOutputTypeCountMembersArgs<ExtArgs extends runtime.Typ
   where?: Prisma.WorkspaceMemberWhereInput
 }
 
+/**
+ * WorkspaceCountOutputType without action
+ */
+export type WorkspaceCountOutputTypeCountFinanceWalletsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FinanceWalletWhereInput
+}
+
+/**
+ * WorkspaceCountOutputType without action
+ */
+export type WorkspaceCountOutputTypeCountFinanceCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FinanceCategoryWhereInput
+}
+
+/**
+ * WorkspaceCountOutputType without action
+ */
+export type WorkspaceCountOutputTypeCountFinanceTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FinanceTransactionWhereInput
+}
+
+/**
+ * WorkspaceCountOutputType without action
+ */
+export type WorkspaceCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
 
 export type WorkspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -627,6 +1067,10 @@ export type WorkspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   updatedAt?: boolean
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Workspace$membersArgs<ExtArgs>
+  financeWallets?: boolean | Prisma.Workspace$financeWalletsArgs<ExtArgs>
+  financeCategories?: boolean | Prisma.Workspace$financeCategoriesArgs<ExtArgs>
+  financeTransactions?: boolean | Prisma.Workspace$financeTransactionsArgs<ExtArgs>
+  tasks?: boolean | Prisma.Workspace$tasksArgs<ExtArgs>
   _count?: boolean | Prisma.WorkspaceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workspace"]>
 
@@ -666,6 +1110,10 @@ export type WorkspaceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type WorkspaceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Workspace$membersArgs<ExtArgs>
+  financeWallets?: boolean | Prisma.Workspace$financeWalletsArgs<ExtArgs>
+  financeCategories?: boolean | Prisma.Workspace$financeCategoriesArgs<ExtArgs>
+  financeTransactions?: boolean | Prisma.Workspace$financeTransactionsArgs<ExtArgs>
+  tasks?: boolean | Prisma.Workspace$tasksArgs<ExtArgs>
   _count?: boolean | Prisma.WorkspaceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WorkspaceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -680,6 +1128,10 @@ export type $WorkspacePayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     creator: Prisma.$UserPayload<ExtArgs>
     members: Prisma.$WorkspaceMemberPayload<ExtArgs>[]
+    financeWallets: Prisma.$FinanceWalletPayload<ExtArgs>[]
+    financeCategories: Prisma.$FinanceCategoryPayload<ExtArgs>[]
+    financeTransactions: Prisma.$FinanceTransactionPayload<ExtArgs>[]
+    tasks: Prisma.$TaskPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1085,6 +1537,10 @@ export interface Prisma__WorkspaceClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   creator<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   members<T extends Prisma.Workspace$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  financeWallets<T extends Prisma.Workspace$financeWalletsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$financeWalletsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceWalletPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  financeCategories<T extends Prisma.Workspace$financeCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$financeCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  financeTransactions<T extends Prisma.Workspace$financeTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$financeTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tasks<T extends Prisma.Workspace$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1543,6 +1999,102 @@ export type Workspace$membersArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.WorkspaceMemberScalarFieldEnum | Prisma.WorkspaceMemberScalarFieldEnum[]
+}
+
+/**
+ * Workspace.financeWallets
+ */
+export type Workspace$financeWalletsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinanceWallet
+   */
+  select?: Prisma.FinanceWalletSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinanceWallet
+   */
+  omit?: Prisma.FinanceWalletOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceWalletInclude<ExtArgs> | null
+  where?: Prisma.FinanceWalletWhereInput
+  orderBy?: Prisma.FinanceWalletOrderByWithRelationInput | Prisma.FinanceWalletOrderByWithRelationInput[]
+  cursor?: Prisma.FinanceWalletWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FinanceWalletScalarFieldEnum | Prisma.FinanceWalletScalarFieldEnum[]
+}
+
+/**
+ * Workspace.financeCategories
+ */
+export type Workspace$financeCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinanceCategory
+   */
+  select?: Prisma.FinanceCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinanceCategory
+   */
+  omit?: Prisma.FinanceCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceCategoryInclude<ExtArgs> | null
+  where?: Prisma.FinanceCategoryWhereInput
+  orderBy?: Prisma.FinanceCategoryOrderByWithRelationInput | Prisma.FinanceCategoryOrderByWithRelationInput[]
+  cursor?: Prisma.FinanceCategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FinanceCategoryScalarFieldEnum | Prisma.FinanceCategoryScalarFieldEnum[]
+}
+
+/**
+ * Workspace.financeTransactions
+ */
+export type Workspace$financeTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinanceTransaction
+   */
+  select?: Prisma.FinanceTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinanceTransaction
+   */
+  omit?: Prisma.FinanceTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceTransactionInclude<ExtArgs> | null
+  where?: Prisma.FinanceTransactionWhereInput
+  orderBy?: Prisma.FinanceTransactionOrderByWithRelationInput | Prisma.FinanceTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.FinanceTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FinanceTransactionScalarFieldEnum | Prisma.FinanceTransactionScalarFieldEnum[]
+}
+
+/**
+ * Workspace.tasks
+ */
+export type Workspace$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
 }
 
 /**

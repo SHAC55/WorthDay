@@ -47,3 +47,53 @@ export type EmailVerificationOtp = Prisma.EmailVerificationOtpModel
  * 
  */
 export type PasswordResetOtp = Prisma.PasswordResetOtpModel
+/**
+ * Model Task
+ * 
+ */
+export type Task = Prisma.TaskModel
+/**
+ * Model TaskActivity
+ * 
+ */
+export type TaskActivity = Prisma.TaskActivityModel
+/**
+ * Model TaskRecurrence
+ * 
+ */
+export type TaskRecurrence = Prisma.TaskRecurrenceModel
+/**
+ * Model TaskLink
+ * 
+ */
+export type TaskLink = Prisma.TaskLinkModel
+/**
+ * Model TaskReminder
+ * 
+ */
+export type TaskReminder = Prisma.TaskReminderModel
+/**
+ * Model FinanceWallet
+ * 
+ */
+export type FinanceWallet = Prisma.FinanceWalletModel
+/**
+ * Model FinanceSubWallet
+ * 
+ */
+export type FinanceSubWallet = Prisma.FinanceSubWalletModel
+/**
+ * Model FinanceCategory
+ * 
+ */
+export type FinanceCategory = Prisma.FinanceCategoryModel
+/**
+ * Model FinanceTransaction
+ * 
+ */
+export type FinanceTransaction = Prisma.FinanceTransactionModel
+/**
+ * Model FinanceSubWalletAllocation
+ * 
+ */
+export type FinanceSubWalletAllocation = Prisma.FinanceSubWalletAllocationModel

@@ -76,7 +76,6 @@ export const getWorkspaceDetails = async (userId, workspaceId) => {
 };
 
 
-
 export const updateWorkspace = async (
   userId,
   workspaceId,

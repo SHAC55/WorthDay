@@ -17,6 +17,25 @@ export const WorkspaceType = {
 export type WorkspaceType = (typeof WorkspaceType)[keyof typeof WorkspaceType]
 
 
+export const TaskStatus = {
+  TODO: 'TODO',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus]
+
+
+export const TaskPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+} as const
+
+export type TaskPriority = (typeof TaskPriority)[keyof typeof TaskPriority]
+
+
 export const SubscriptionPlan = {
   FREE: 'FREE',
   PRO: 'PRO'
@@ -31,3 +50,48 @@ export const WorkspaceRole = {
 } as const
 
 export type WorkspaceRole = (typeof WorkspaceRole)[keyof typeof WorkspaceRole]
+
+
+export const RecurrenceFrequency = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY'
+} as const
+
+export type RecurrenceFrequency = (typeof RecurrenceFrequency)[keyof typeof RecurrenceFrequency]
+
+
+export const ReminderStatus = {
+  PENDING: 'PENDING',
+  SENT: 'SENT',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ReminderStatus = (typeof ReminderStatus)[keyof typeof ReminderStatus]
+
+
+export const FinanceWalletType = {
+  BANK: 'BANK',
+  CASH: 'CASH',
+  OTHER: 'OTHER'
+} as const
+
+export type FinanceWalletType = (typeof FinanceWalletType)[keyof typeof FinanceWalletType]
+
+
+export const FinanceTransactionType = {
+  INCOME: 'INCOME',
+  EXPENSE: 'EXPENSE',
+  TRANSFER: 'TRANSFER'
+} as const
+
+export type FinanceTransactionType = (typeof FinanceTransactionType)[keyof typeof FinanceTransactionType]
+
+
+export const FinanceCategoryType = {
+  INCOME: 'INCOME',
+  EXPENSE: 'EXPENSE'
+} as const
+
+export type FinanceCategoryType = (typeof FinanceCategoryType)[keyof typeof FinanceCategoryType]

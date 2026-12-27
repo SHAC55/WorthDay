@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -13,6 +12,19 @@ enum WorkspaceType {
   FREELANCER
 }
 
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
 enum SubscriptionPlan {
   FREE
   PRO
@@ -23,24 +35,44 @@ enum WorkspaceRole {
   STAFF
 }
 
+enum RecurrenceFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum ReminderStatus {
+  PENDING
+  SENT
+  FAILED
+  CANCELLED
+}
+
 model User {
   id              String    @id @default(cuid())
   name            String
   email           String    @unique
-  passwordHash     String?
-  googleId         String?   @unique
-  emailVerifiedAt  DateTime?
+  passwordHash    String?
+  googleId        String?   @unique
+  emailVerifiedAt DateTime?
 
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  workspaces       Workspace[]       @relation("WorkspaceCreator")
+  workspaces       Workspace[]            @relation("WorkspaceCreator")
   memberships      WorkspaceMember[]
   refreshTokens    RefreshToken[]
   verificationOtps EmailVerificationOtp[]
 
-  plan          SubscriptionPlan @default(FREE)
-proExpiresAt  DateTime?
+  plan           SubscriptionPlan @default(FREE)
+  proExpiresAt   DateTime?
+  tasks          Task[]
+  taskActivities TaskActivity[]
+
+  taskLinks TaskLink[] @relation("TaskLinkCreator")
+
+  financeTransactions         FinanceTransaction[]         @relation("FinanceTransactionCreator")
+  financeSubWalletAllocations FinanceSubWalletAllocation[] @relation("FinanceSubWalletAllocationCreator")
 
   @@map("users")
 }
@@ -52,11 +84,16 @@ model Workspace {
   currency  String        @default("INR")
   creatorId String
 
-  creator   User              @relation("WorkspaceCreator", fields: [creatorId], references: [id])
-  members   WorkspaceMember[]
+  creator User              @relation("WorkspaceCreator", fields: [creatorId], references: [id])
+  members WorkspaceMember[]
+
+  financeWallets      FinanceWallet[]
+  financeCategories   FinanceCategory[]
+  financeTransactions FinanceTransaction[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  tasks     Task[]
 
   @@index([creatorId])
   @@map("workspaces")
@@ -79,12 +116,12 @@ model WorkspaceMember {
 }
 
 model RefreshToken {
-  id        String   @id @default(cuid())
-  tokenHash String   @unique
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
   userId    String
   expiresAt DateTime
   revokedAt DateTime?
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -93,13 +130,13 @@ model RefreshToken {
 }
 
 model EmailVerificationOtp {
-  id         String   @id @default(cuid())
+  id         String    @id @default(cuid())
   email      String
   otpHash    String
   expiresAt  DateTime
-  attempts   Int      @default(0)
+  attempts   Int       @default(0)
   verifiedAt DateTime?
-  createdAt  DateTime @default(now())
+  createdAt  DateTime  @default(now())
   userId     String?
 
   user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -119,4 +156,281 @@ model PasswordResetOtp {
   createdAt  DateTime  @default(now())
 
   @@index([email, createdAt])
+}
+
+model Task {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  status      TaskStatus   @default(TODO)
+  priority    TaskPriority @default(MEDIUM)
+  dueDate     DateTime?
+  completedAt DateTime?
+
+  workspaceId String
+  creatorId   String
+
+  // Recurrence
+  isTemplate     Boolean   @default(false)
+  recurrenceId   String?
+  occurrenceDate DateTime?
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  creator   User      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  // Template relationship
+  recurrenceTemplate TaskRecurrence? @relation("RecurrenceTemplate")
+
+  // Generated occurrence relationship
+  recurrence TaskRecurrence? @relation("RecurrenceOccurrences", fields: [recurrenceId], references: [id], onDelete: Cascade)
+
+  reminder TaskReminder?
+  links    TaskLink[]
+
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  taskActivities TaskActivity[]
+
+  @@unique([recurrenceId, occurrenceDate])
+  @@index([workspaceId])
+  @@index([creatorId])
+  @@index([workspaceId, status])
+  @@index([workspaceId, dueDate])
+  @@index([workspaceId, completedAt])
+  @@index([recurrenceId])
+  @@map("tasks")
+}
+
+model TaskActivity {
+  id     String @id @default(cuid())
+  taskId String
+  userId String
+
+  action    String
+  field     String?
+  oldValue  String?
+  newValue  String?
+  createdAt DateTime @default(now())
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([taskId, createdAt])
+  @@index([userId])
+  @@map("task_activities")
+}
+
+model TaskRecurrence {
+  id             String              @id @default(cuid())
+  templateTaskId String              @unique
+  frequency      RecurrenceFrequency
+  interval       Int                 @default(1)
+
+  // Sunday = 0, Monday = 1 ... Saturday = 6
+  daysOfWeek Int[] @default([])
+
+  // Monthly recurrence
+  dayOfMonth Int?
+
+  startsAt  DateTime
+  endsAt    DateTime?
+  timezone  String    @default("Asia/Kolkata")
+  nextRunAt DateTime?
+  isActive  Boolean   @default(true)
+
+  templateTask Task @relation("RecurrenceTemplate", fields: [templateTaskId], references: [id], onDelete: Cascade)
+
+  occurrences Task[] @relation("RecurrenceOccurrences")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, nextRunAt])
+  @@map("task_recurrences")
+}
+
+model TaskLink {
+  id          String @id @default(cuid())
+  taskId      String
+  createdById String
+
+  title     String?
+  url       String
+  createdAt DateTime @default(now())
+
+  task      Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  createdBy User @relation("TaskLinkCreator", fields: [createdById], references: [id])
+
+  @@index([taskId])
+  @@map("task_links")
+}
+
+model TaskReminder {
+  id            String         @id @default(cuid())
+  taskId        String         @unique
+  remindAt      DateTime
+  status        ReminderStatus @default(PENDING)
+  sentAt        DateTime?
+  failureReason String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([status, remindAt])
+  @@map("task_reminders")
+}
+
+// FINANCE  
+
+enum FinanceWalletType {
+  BANK
+  CASH
+  OTHER
+}
+
+enum FinanceTransactionType {
+  INCOME
+  EXPENSE
+  TRANSFER
+}
+
+enum FinanceCategoryType {
+  INCOME
+  EXPENSE
+}
+
+model FinanceWallet {
+  id                   String            @id @default(cuid())
+  workspaceId          String
+  name                 String
+  type                 FinanceWalletType
+  openingBalance       Decimal           @default(0) @db.Decimal(14, 2)
+  minimumBalance       Decimal           @default(0) @db.Decimal(14, 2)
+  globalMinimumBalance Decimal           @default(0) @db.Decimal(14, 2)
+  isActive             Boolean           @default(true)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  subWallets        FinanceSubWallet[]
+  transactions      FinanceTransaction[] @relation("WalletTransactions")
+  outgoingTransfers FinanceTransaction[] @relation("TransferFromWallet")
+  incomingTransfers FinanceTransaction[] @relation("TransferToWallet")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([workspaceId])
+  @@map("finance_wallets")
+}
+
+model FinanceSubWallet {
+  id               String  @id @default(cuid())
+  walletId         String
+  name             String
+  allocationAmount Decimal @db.Decimal(14, 2)
+  minimumBalance   Decimal @default(0) @db.Decimal(14, 2)
+  isActive         Boolean @default(true)
+
+  wallet            FinanceWallet                @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  transactions      FinanceTransaction[]
+  allocationHistory FinanceSubWalletAllocation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([walletId, name])
+  @@index([walletId])
+  @@map("finance_sub_wallets")
+}
+
+model FinanceCategory {
+  id          String              @id @default(cuid())
+  workspaceId String
+  name        String
+  type        FinanceCategoryType
+  icon        String?
+  color       String?
+  isActive    Boolean             @default(true)
+
+  workspace    Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  transactions FinanceTransaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([workspaceId, name, type])
+  @@index([workspaceId])
+  @@map("finance_categories")
+}
+
+model FinanceTransaction {
+  id          String  @id @default(cuid())
+  workspaceId String
+  walletId    String?
+  subWalletId String?
+  categoryId  String?
+  createdById String
+
+  type   FinanceTransactionType
+  amount Decimal                @db.Decimal(14, 2)
+
+  // Used only for TRANSFER transactions.
+  // Internal transfer: both wallet IDs are provided.
+  // External receipt: only destination wallet is provided.
+  // External return: only source wallet is provided.
+  transferFromWalletId String?
+  transferToWalletId   String?
+  counterpartyName     String?
+
+  note            String?
+  transactionDate DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  wallet FinanceWallet? @relation("WalletTransactions", fields: [walletId], references: [id], onDelete: Restrict)
+
+  subWallet FinanceSubWallet? @relation(fields: [subWalletId], references: [id], onDelete: Restrict)
+
+  category FinanceCategory? @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  transferFromWallet FinanceWallet? @relation("TransferFromWallet", fields: [transferFromWalletId], references: [id], onDelete: Restrict)
+
+  transferToWallet FinanceWallet? @relation("TransferToWallet", fields: [transferToWalletId], references: [id], onDelete: Restrict)
+
+  createdBy User @relation("FinanceTransactionCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([workspaceId, transactionDate])
+  @@index([walletId, transactionDate])
+  @@index([subWalletId, transactionDate])
+  @@index([categoryId])
+  @@index([transferFromWalletId])
+  @@index([transferToWalletId])
+  @@index([createdById])
+  @@map("finance_transactions")
+}
+
+model FinanceSubWalletAllocation {
+  id          String @id @default(cuid())
+  subWalletId String
+  createdById String
+
+  // Positive = allocation increase.
+  // Negative = allocation decrease.
+  changeAmount Decimal @db.Decimal(14, 2)
+
+  note      String?
+  createdAt DateTime @default(now())
+
+  subWallet FinanceSubWallet @relation(fields: [subWalletId], references: [id], onDelete: Cascade)
+
+  createdBy User @relation("FinanceSubWalletAllocationCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([subWalletId, createdAt])
+  @@index([createdById])
+  @@map("finance_sub_wallet_allocations")
 }

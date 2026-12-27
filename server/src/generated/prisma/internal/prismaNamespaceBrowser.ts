@@ -56,7 +56,17 @@ export const ModelName = {
   WorkspaceMember: 'WorkspaceMember',
   RefreshToken: 'RefreshToken',
   EmailVerificationOtp: 'EmailVerificationOtp',
-  PasswordResetOtp: 'PasswordResetOtp'
+  PasswordResetOtp: 'PasswordResetOtp',
+  Task: 'Task',
+  TaskActivity: 'TaskActivity',
+  TaskRecurrence: 'TaskRecurrence',
+  TaskLink: 'TaskLink',
+  TaskReminder: 'TaskReminder',
+  FinanceWallet: 'FinanceWallet',
+  FinanceSubWallet: 'FinanceSubWallet',
+  FinanceCategory: 'FinanceCategory',
+  FinanceTransaction: 'FinanceTransaction',
+  FinanceSubWalletAllocation: 'FinanceSubWalletAllocation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -152,6 +162,163 @@ export const PasswordResetOtpScalarFieldEnum = {
 } as const
 
 export type PasswordResetOtpScalarFieldEnum = (typeof PasswordResetOtpScalarFieldEnum)[keyof typeof PasswordResetOtpScalarFieldEnum]
+
+
+export const TaskScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  status: 'status',
+  priority: 'priority',
+  dueDate: 'dueDate',
+  completedAt: 'completedAt',
+  workspaceId: 'workspaceId',
+  creatorId: 'creatorId',
+  isTemplate: 'isTemplate',
+  recurrenceId: 'recurrenceId',
+  occurrenceDate: 'occurrenceDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const TaskActivityScalarFieldEnum = {
+  id: 'id',
+  taskId: 'taskId',
+  userId: 'userId',
+  action: 'action',
+  field: 'field',
+  oldValue: 'oldValue',
+  newValue: 'newValue',
+  createdAt: 'createdAt'
+} as const
+
+export type TaskActivityScalarFieldEnum = (typeof TaskActivityScalarFieldEnum)[keyof typeof TaskActivityScalarFieldEnum]
+
+
+export const TaskRecurrenceScalarFieldEnum = {
+  id: 'id',
+  templateTaskId: 'templateTaskId',
+  frequency: 'frequency',
+  interval: 'interval',
+  daysOfWeek: 'daysOfWeek',
+  dayOfMonth: 'dayOfMonth',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  timezone: 'timezone',
+  nextRunAt: 'nextRunAt',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskRecurrenceScalarFieldEnum = (typeof TaskRecurrenceScalarFieldEnum)[keyof typeof TaskRecurrenceScalarFieldEnum]
+
+
+export const TaskLinkScalarFieldEnum = {
+  id: 'id',
+  taskId: 'taskId',
+  createdById: 'createdById',
+  title: 'title',
+  url: 'url',
+  createdAt: 'createdAt'
+} as const
+
+export type TaskLinkScalarFieldEnum = (typeof TaskLinkScalarFieldEnum)[keyof typeof TaskLinkScalarFieldEnum]
+
+
+export const TaskReminderScalarFieldEnum = {
+  id: 'id',
+  taskId: 'taskId',
+  remindAt: 'remindAt',
+  status: 'status',
+  sentAt: 'sentAt',
+  failureReason: 'failureReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskReminderScalarFieldEnum = (typeof TaskReminderScalarFieldEnum)[keyof typeof TaskReminderScalarFieldEnum]
+
+
+export const FinanceWalletScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  name: 'name',
+  type: 'type',
+  openingBalance: 'openingBalance',
+  minimumBalance: 'minimumBalance',
+  globalMinimumBalance: 'globalMinimumBalance',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinanceWalletScalarFieldEnum = (typeof FinanceWalletScalarFieldEnum)[keyof typeof FinanceWalletScalarFieldEnum]
+
+
+export const FinanceSubWalletScalarFieldEnum = {
+  id: 'id',
+  walletId: 'walletId',
+  name: 'name',
+  allocationAmount: 'allocationAmount',
+  minimumBalance: 'minimumBalance',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinanceSubWalletScalarFieldEnum = (typeof FinanceSubWalletScalarFieldEnum)[keyof typeof FinanceSubWalletScalarFieldEnum]
+
+
+export const FinanceCategoryScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  name: 'name',
+  type: 'type',
+  icon: 'icon',
+  color: 'color',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinanceCategoryScalarFieldEnum = (typeof FinanceCategoryScalarFieldEnum)[keyof typeof FinanceCategoryScalarFieldEnum]
+
+
+export const FinanceTransactionScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  walletId: 'walletId',
+  subWalletId: 'subWalletId',
+  categoryId: 'categoryId',
+  createdById: 'createdById',
+  type: 'type',
+  amount: 'amount',
+  transferFromWalletId: 'transferFromWalletId',
+  transferToWalletId: 'transferToWalletId',
+  counterpartyName: 'counterpartyName',
+  note: 'note',
+  transactionDate: 'transactionDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinanceTransactionScalarFieldEnum = (typeof FinanceTransactionScalarFieldEnum)[keyof typeof FinanceTransactionScalarFieldEnum]
+
+
+export const FinanceSubWalletAllocationScalarFieldEnum = {
+  id: 'id',
+  subWalletId: 'subWalletId',
+  createdById: 'createdById',
+  changeAmount: 'changeAmount',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type FinanceSubWalletAllocationScalarFieldEnum = (typeof FinanceSubWalletAllocationScalarFieldEnum)[keyof typeof FinanceSubWalletAllocationScalarFieldEnum]
 
 
 export const SortOrder = {

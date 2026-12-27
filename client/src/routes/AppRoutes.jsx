@@ -13,6 +13,11 @@ import ProfilePage from "../features/auth/pages/ProfilePage.jsx";
 
 import AppLayout from "../components/layout/AppLayout.jsx";
 import ForgotPasswordPage from "../features/auth/pages/ForgotPasswordPage.jsx";
+import TasksPage from "../features/tasks/pages/TasksPage.jsx";
+import TaskDetailsPage from "../features/tasks/pages/TaskDetailsPage.jsx";
+import TaskEditPage from "../features/tasks/pages/TaskEditPage.jsx";
+import FinanceDashboard from "../features/finance/pages/FinanceDashboard.jsx";
+import WalletDetailsPage from "../features/finance/pages/WalletDetailsPage.jsx";
 
 const AppRoutes = () => {
   const { isAuthenticated, isLoading } = useAuth();
@@ -37,6 +42,14 @@ const AppRoutes = () => {
         <Route element={<AppLayout />}>
           <Route path="/app" element={<DashboardPage />} />
           <Route path="/app/profile" element={<ProfilePage />} />
+          <Route path="/app/tasks" element={<TasksPage />} />
+          <Route path="/app/tasks/:taskId" element={<TaskDetailsPage />} />
+          <Route path="/app/tasks/:taskId/edit" element={<TaskEditPage />} />
+          <Route path="/app/finance" element={<FinanceDashboard />} />
+            <Route
+            path="/app/finance/wallets/:walletId"
+            element={<WalletDetailsPage />}
+          />
         </Route>
       </Route>
 

@@ -1,4 +1,3 @@
-
 import bcrypt from "bcryptjs";
 
 import crypto from "crypto";
@@ -10,24 +9,27 @@ import { env } from "../config/env.js";
 import ApiError from "../utils/ApiError.js";
 import { generateOtp, hashOtp } from "../utils/otp.js";
 
-import{ generateAccessToken, generateRefreshToken, hashToken } from "../utils/token.js";
+import {
+  generateAccessToken,
+  generateRefreshToken,
+  hashToken,
+} from "../utils/token.js";
 
-import { createRefreshToken,findRefreshToken, revokeRefreshToken } from "../repositories/user.repository.js";
+import {
+  createRefreshToken,
+  findRefreshToken,
+  revokeRefreshToken,
+} from "../repositories/user.repository.js";
+import { sendEmail } from "./email.service.js";
 
 export const registerUser = async ({ name, email, password }) => {
   // 1. Validate input
   if (!name?.trim() || !email?.trim() || !password) {
-    throw new ApiError(
-      400,
-      "Name, email and password are required"
-    );
+    throw new ApiError(400, "Name, email and password are required");
   }
 
   if (password.length < 8) {
-    throw new ApiError(
-      400,
-      "Password must be at least 8 characters long"
-    );
+    throw new ApiError(400, "Password must be at least 8 characters long");
   }
 
   // 2. Normalize email
@@ -101,35 +103,34 @@ export const registerUser = async ({ name, email, password }) => {
 
   // 7. Send verification email
   try {
-    await transporter.sendMail({
-      from: `"Worthday" <${env.emailUser}>`,
+    await sendEmail({
       to: normalizedEmail,
       subject: "Verify your Worthday account",
       text: `Your verification code is ${otp}. It expires in 10 minutes.`,
       html: `
-        <div style="font-family: Arial, sans-serif;">
-          <h2>Welcome to Worthday</h2>
-          <p>Use this code to verify your email address:</p>
-          <h1>${otp}</h1>
-          <p>This code expires in 10 minutes.</p>
-        </div>
-      `,
+    <div style="font-family: Arial, sans-serif;">
+      <h2>Welcome to Worthday</h2>
+      <p>Use this code to verify your email address:</p>
+      <h1>${otp}</h1>
+      <p>This code expires in 10 minutes.</p>
+    </div>
+  `,
     });
   } catch (error) {
-  console.error("Email sending failed:", error);
+    console.error("Email sending failed:", error);
 
-  await prisma.emailVerificationOtp.deleteMany({
-    where: {
-      userId: user.id,
-      verifiedAt: null,
-    },
-  });
+    await prisma.emailVerificationOtp.deleteMany({
+      where: {
+        userId: user.id,
+        verifiedAt: null,
+      },
+    });
 
-  throw new ApiError(
-    503,
-    "Unable to send verification email. Please try again."
-  );
-}
+    throw new ApiError(
+      503,
+      "Unable to send verification email. Please try again.",
+    );
+  }
 
   // 8. Return safe response
   return {
@@ -137,7 +138,6 @@ export const registerUser = async ({ name, email, password }) => {
     userId: user.id,
   };
 };
-
 
 export const verifyEmail = async ({ email, otp }) => {
   const normalizedEmail = email.trim().toLowerCase();
@@ -172,7 +172,7 @@ export const verifyEmail = async ({ email, otp }) => {
   if (!otpRecord) {
     throw new ApiError(
       400,
-      "Verification code not found. Please request a new code."
+      "Verification code not found. Please request a new code.",
     );
   }
 
@@ -180,7 +180,7 @@ export const verifyEmail = async ({ email, otp }) => {
   if (otpRecord.expiresAt < new Date()) {
     throw new ApiError(
       400,
-      "Verification code has expired. Please request a new one."
+      "Verification code has expired. Please request a new one.",
     );
   }
 
@@ -188,10 +188,7 @@ export const verifyEmail = async ({ email, otp }) => {
   const MAX_ATTEMPTS = 5;
 
   if (otpRecord.attempts >= MAX_ATTEMPTS) {
-    throw new ApiError(
-      429,
-      "Too many incorrect attempts. Request a new code."
-    );
+    throw new ApiError(429, "Too many incorrect attempts. Request a new code.");
   }
 
   // 5. Compare OTP hashes safely
@@ -202,7 +199,7 @@ export const verifyEmail = async ({ email, otp }) => {
     submittedHash.length === storedHash.length &&
     crypto.timingSafeEqual(
       Buffer.from(submittedHash, "hex"),
-      Buffer.from(storedHash, "hex")
+      Buffer.from(storedHash, "hex"),
     );
 
   if (!isValid) {
@@ -273,7 +270,6 @@ export const verifyEmail = async ({ email, otp }) => {
   };
 };
 
-
 export const loginUser = async ({ email, password }) => {
   const normalizedEmail = email.trim().toLowerCase();
 
@@ -301,10 +297,7 @@ export const loginUser = async ({ email, password }) => {
   }
 
   // 3. Check password
-  const isPasswordValid = await bcrypt.compare(
-    password,
-    user.passwordHash
-  );
+  const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
 
   if (!isPasswordValid) {
     throw new ApiError(401, "Invalid email or password");
@@ -316,9 +309,7 @@ export const loginUser = async ({ email, password }) => {
 
   const refreshTokenHash = hashToken(refreshToken);
 
-  const refreshExpiresAt = new Date(
-    Date.now() + 7 * 24 * 60 * 60 * 1000
-  );
+  const refreshExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 
   // 5. Store hashed refresh token
   await createRefreshToken({
@@ -340,7 +331,6 @@ export const loginUser = async ({ email, password }) => {
     },
   };
 };
-
 
 export const refreshUser = async (rawRefreshToken) => {
   if (!rawRefreshToken) {
@@ -375,9 +365,7 @@ export const refreshUser = async (rawRefreshToken) => {
   const newRefreshToken = generateRefreshToken();
   const newRefreshTokenHash = hashToken(newRefreshToken);
 
-  const newExpiresAt = new Date(
-    Date.now() + 7 * 24 * 60 * 60 * 1000
-  );
+  const newExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 
   // 4. Atomically revoke old token and save new token
   await prisma.$transaction(async (tx) => {
@@ -395,10 +383,7 @@ export const refreshUser = async (rawRefreshToken) => {
     });
 
     if (revoked.count !== 1) {
-      throw new ApiError(
-        401,
-        "Refresh token is invalid or already used"
-      );
+      throw new ApiError(401, "Refresh token is invalid or already used");
     }
 
     await tx.refreshToken.create({
@@ -418,7 +403,6 @@ export const refreshUser = async (rawRefreshToken) => {
     refreshToken: newRefreshToken,
   };
 };
-
 
 export const logoutUser = async (rawRefreshToken) => {
   if (rawRefreshToken) {
@@ -481,20 +465,19 @@ export const forgotPasswordUser = async ({ email }) => {
   });
 
   try {
-    await transporter.sendMail({
-      from: `"Worthday" <${env.emailUser}>`,
+    await sendEmail({
       to: normalizedEmail,
       subject: "Reset your Worthday password",
       text: `Your password reset code is ${otp}. It expires in 10 minutes.`,
       html: `
-        <div style="font-family: Arial, sans-serif;">
-          <h2>Reset your Worthday password</h2>
-          <p>Use this code to reset your password:</p>
-          <h1>${otp}</h1>
-          <p>This code expires in 10 minutes.</p>
-          <p>If you didn't request this, you can ignore this email.</p>
-        </div>
-      `,
+    <div style="font-family: Arial, sans-serif;">
+      <h2>Reset your Worthday password</h2>
+      <p>Use this code to reset your password:</p>
+      <h1>${otp}</h1>
+      <p>This code expires in 10 minutes.</p>
+      <p>If you didn't request this, you can ignore this email.</p>
+    </div>
+  `,
     });
   } catch (error) {
     console.error("Password reset email failed:", error);
@@ -534,36 +517,27 @@ export const verifyResetOtpUser = async ({ email, otp }) => {
   });
 
   if (!otpRecord) {
-    throw new ApiError(
-      400,
-      "Reset code not found. Please request a new code."
-    );
+    throw new ApiError(400, "Reset code not found. Please request a new code.");
   }
 
   // Reject expired OTP
   if (otpRecord.expiresAt <= new Date()) {
     throw new ApiError(
       400,
-      "Reset code has expired. Please request a new one."
+      "Reset code has expired. Please request a new one.",
     );
   }
 
   // Reject already verified OTP
   if (otpRecord.verifiedAt) {
-    throw new ApiError(
-      400,
-      "Reset code has already been verified"
-    );
+    throw new ApiError(400, "Reset code has already been verified");
   }
 
   // Limit incorrect attempts
   const MAX_ATTEMPTS = 5;
 
   if (otpRecord.attempts >= MAX_ATTEMPTS) {
-    throw new ApiError(
-      429,
-      "Too many incorrect attempts. Request a new code."
-    );
+    throw new ApiError(429, "Too many incorrect attempts. Request a new code.");
   }
 
   // Compare hashed OTP safely
@@ -574,7 +548,7 @@ export const verifyResetOtpUser = async ({ email, otp }) => {
     submittedHash.length === storedHash.length &&
     crypto.timingSafeEqual(
       Buffer.from(submittedHash, "hex"),
-      Buffer.from(storedHash, "hex")
+      Buffer.from(storedHash, "hex"),
     );
 
   if (!isValid) {
@@ -607,17 +581,10 @@ export const verifyResetOtpUser = async ({ email, otp }) => {
   };
 };
 
-export const resetPasswordUser = async ({
-  email,
-  otp,
-  newPassword,
-}) => {
+export const resetPasswordUser = async ({ email, otp, newPassword }) => {
   // Validate input
   if (!email?.trim() || !otp?.trim() || !newPassword) {
-    throw new ApiError(
-      400,
-      "Email, OTP and new password are required"
-    );
+    throw new ApiError(400, "Email, OTP and new password are required");
   }
 
   if (!/^\d{6}$/.test(otp)) {
@@ -625,10 +592,7 @@ export const resetPasswordUser = async ({
   }
 
   if (newPassword.length < 8) {
-    throw new ApiError(
-      400,
-      "Password must be at least 8 characters long"
-    );
+    throw new ApiError(400, "Password must be at least 8 characters long");
   }
 
   const normalizedEmail = email.trim().toLowerCase();
@@ -644,26 +608,20 @@ export const resetPasswordUser = async ({
   });
 
   if (!otpRecord) {
-    throw new ApiError(
-      400,
-      "Reset code not found. Please request a new code."
-    );
+    throw new ApiError(400, "Reset code not found. Please request a new code.");
   }
 
   // Check expiry
   if (otpRecord.expiresAt <= new Date()) {
     throw new ApiError(
       400,
-      "Reset code has expired. Please request a new one."
+      "Reset code has expired. Please request a new one.",
     );
   }
 
   // OTP must already be verified
   if (!otpRecord.verifiedAt) {
-    throw new ApiError(
-      400,
-      "Please verify the reset code first"
-    );
+    throw new ApiError(400, "Please verify the reset code first");
   }
 
   // Find account
@@ -712,5 +670,3 @@ export const resetPasswordUser = async ({
     message: "Password reset successfully. Please log in again.",
   };
 };
-
-

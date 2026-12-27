@@ -1,25 +1,145 @@
+
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =================================
+   WORTHDAY DESIGN SYSTEM
+================================= */
+
 :root {
-  --color-bg: #f7f1e9;
-  --color-surface: #ffffff;
-  --color-text: #252525;
-  --color-muted: #77716b;
-  --color-border: #d9d2c9;
+  /* Brand */
+  --color-accent: #F4E45A;
+  --color-accent-hover: #EBDD48;
 
-  --color-accent: #f8e66d;
-  --color-lavender: #cdb5f5;
-  --color-blue: #a9d9f5;
-  --color-peach: #f5b6a5;
-  --color-green: #b9dfb1;
+  /* Backgrounds */
+  --color-bg: #F7F7F4;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F0F0EA;
 
-  --font-body: "DM Sans", sans-serif;
-  --font-heading: "Manrope", sans-serif;
+  /* Typography */
+  --color-text: #22251F;
+  --color-muted: #777B72;
+  --color-subtle: #A0A399;
 
-  --radius-card: 18px;
-  --radius-button: 999px;
-  --radius-input: 12px;
+  /* Borders */
+  --color-border: #E7E7E0;
+  --color-border-strong: #DADAD1;
+
+  /* Supporting colors */
+  --color-sage: #DCEBE5;
+  --color-rose: #F3DDE1;
+  --color-sky: #DCEAF4;
+  --color-butter: #F3EACB;
+
+  /* Status */
+  --color-success: #3F7955;
+  --color-warning: #A66B32;
+  --color-danger: #B34E47;
+  --color-info: #466B91;
+
+  /* Shape */
+  --radius-card: 16px;
+  --radius-button: 12px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 10px rgba(32, 35, 31, 0.04);
+  --shadow-card-hover: 0 8px 24px rgba(32, 35, 31, 0.08);
+}
+
+/* =================================
+   BASE STYLES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Manrope", sans-serif;
+  color: var(--color-text);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* =================================
+   REUSABLE COMPONENT STYLES
+================================= */
+
+@layer components {
+  .wd-card {
+    @apply rounded-2xl border bg-white;
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .wd-input {
+    @apply w-full rounded-xl border bg-white px-4 py-3 text-sm outline-none transition;
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .wd-input:focus {
+    border-color: var(--color-text);
+    box-shadow: 0 0 0 3px rgba(244, 228, 90, 0.25);
+  }
+
+  .wd-button-primary {
+    @apply rounded-xl px-5 py-3 text-sm font-semibold transition;
+    background: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .wd-button-primary:hover {
+    background: var(--color-accent-hover);
+  }
+
+  .wd-button-secondary {
+    @apply rounded-xl border bg-white px-5 py-3 text-sm font-medium transition;
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .wd-button-secondary:hover {
+    background: var(--color-surface-soft);
+  }
 }

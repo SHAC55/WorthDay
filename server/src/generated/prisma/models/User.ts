@@ -226,6 +226,11 @@ export type UserWhereInput = {
   memberships?: Prisma.WorkspaceMemberListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
   verificationOtps?: Prisma.EmailVerificationOtpListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
+  taskActivities?: Prisma.TaskActivityListRelationFilter
+  taskLinks?: Prisma.TaskLinkListRelationFilter
+  financeTransactions?: Prisma.FinanceTransactionListRelationFilter
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -243,6 +248,11 @@ export type UserOrderByWithRelationInput = {
   memberships?: Prisma.WorkspaceMemberOrderByRelationAggregateInput
   refreshTokens?: Prisma.RefreshTokenOrderByRelationAggregateInput
   verificationOtps?: Prisma.EmailVerificationOtpOrderByRelationAggregateInput
+  tasks?: Prisma.TaskOrderByRelationAggregateInput
+  taskActivities?: Prisma.TaskActivityOrderByRelationAggregateInput
+  taskLinks?: Prisma.TaskLinkOrderByRelationAggregateInput
+  financeTransactions?: Prisma.FinanceTransactionOrderByRelationAggregateInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -263,6 +273,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   memberships?: Prisma.WorkspaceMemberListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
   verificationOtps?: Prisma.EmailVerificationOtpListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
+  taskActivities?: Prisma.TaskActivityListRelationFilter
+  taskLinks?: Prisma.TaskLinkListRelationFilter
+  financeTransactions?: Prisma.FinanceTransactionListRelationFilter
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationListRelationFilter
 }, "id" | "email" | "googleId">
 
 export type UserOrderByWithAggregationInput = {
@@ -312,6 +327,11 @@ export type UserCreateInput = {
   memberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   verificationOtps?: Prisma.EmailVerificationOtpCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -329,6 +349,11 @@ export type UserUncheckedCreateInput = {
   memberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   verificationOtps?: Prisma.EmailVerificationOtpUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUpdateInput = {
@@ -346,6 +371,11 @@ export type UserUpdateInput = {
   memberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   verificationOtps?: Prisma.EmailVerificationOtpUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -363,6 +393,11 @@ export type UserUncheckedUpdateInput = {
   memberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   verificationOtps?: Prisma.EmailVerificationOtpUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -531,6 +566,76 @@ export type UserUpdateOneWithoutVerificationOtpsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVerificationOtpsInput, Prisma.UserUpdateWithoutVerificationOtpsInput>, Prisma.UserUncheckedUpdateWithoutVerificationOtpsInput>
 }
 
+export type UserCreateNestedOneWithoutTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksInput
+  upsert?: Prisma.UserUpsertWithoutTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTasksInput, Prisma.UserUpdateWithoutTasksInput>, Prisma.UserUncheckedUpdateWithoutTasksInput>
+}
+
+export type UserCreateNestedOneWithoutTaskActivitiesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskActivitiesInput, Prisma.UserUncheckedCreateWithoutTaskActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskActivitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskActivitiesInput, Prisma.UserUncheckedCreateWithoutTaskActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskActivitiesInput
+  upsert?: Prisma.UserUpsertWithoutTaskActivitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskActivitiesInput, Prisma.UserUpdateWithoutTaskActivitiesInput>, Prisma.UserUncheckedUpdateWithoutTaskActivitiesInput>
+}
+
+export type UserCreateNestedOneWithoutTaskLinksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskLinksInput, Prisma.UserUncheckedCreateWithoutTaskLinksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskLinksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskLinksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskLinksInput, Prisma.UserUncheckedCreateWithoutTaskLinksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskLinksInput
+  upsert?: Prisma.UserUpsertWithoutTaskLinksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskLinksInput, Prisma.UserUpdateWithoutTaskLinksInput>, Prisma.UserUncheckedUpdateWithoutTaskLinksInput>
+}
+
+export type UserCreateNestedOneWithoutFinanceTransactionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFinanceTransactionsInput, Prisma.UserUncheckedCreateWithoutFinanceTransactionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFinanceTransactionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFinanceTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFinanceTransactionsInput, Prisma.UserUncheckedCreateWithoutFinanceTransactionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFinanceTransactionsInput
+  upsert?: Prisma.UserUpsertWithoutFinanceTransactionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFinanceTransactionsInput, Prisma.UserUpdateWithoutFinanceTransactionsInput>, Prisma.UserUncheckedUpdateWithoutFinanceTransactionsInput>
+}
+
+export type UserCreateNestedOneWithoutFinanceSubWalletAllocationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFinanceSubWalletAllocationsInput, Prisma.UserUncheckedCreateWithoutFinanceSubWalletAllocationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFinanceSubWalletAllocationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFinanceSubWalletAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFinanceSubWalletAllocationsInput, Prisma.UserUncheckedCreateWithoutFinanceSubWalletAllocationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFinanceSubWalletAllocationsInput
+  upsert?: Prisma.UserUpsertWithoutFinanceSubWalletAllocationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFinanceSubWalletAllocationsInput, Prisma.UserUpdateWithoutFinanceSubWalletAllocationsInput>, Prisma.UserUncheckedUpdateWithoutFinanceSubWalletAllocationsInput>
+}
+
 export type UserCreateWithoutWorkspacesInput = {
   id?: string
   name: string
@@ -545,6 +650,11 @@ export type UserCreateWithoutWorkspacesInput = {
   memberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   verificationOtps?: Prisma.EmailVerificationOtpCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutWorkspacesInput = {
@@ -561,6 +671,11 @@ export type UserUncheckedCreateWithoutWorkspacesInput = {
   memberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   verificationOtps?: Prisma.EmailVerificationOtpUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutWorkspacesInput = {
@@ -593,6 +708,11 @@ export type UserUpdateWithoutWorkspacesInput = {
   memberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   verificationOtps?: Prisma.EmailVerificationOtpUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWorkspacesInput = {
@@ -609,6 +729,11 @@ export type UserUncheckedUpdateWithoutWorkspacesInput = {
   memberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   verificationOtps?: Prisma.EmailVerificationOtpUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -625,6 +750,11 @@ export type UserCreateWithoutMembershipsInput = {
   workspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatorInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   verificationOtps?: Prisma.EmailVerificationOtpCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -641,6 +771,11 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   workspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatorInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   verificationOtps?: Prisma.EmailVerificationOtpUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -673,6 +808,11 @@ export type UserUpdateWithoutMembershipsInput = {
   workspaces?: Prisma.WorkspaceUpdateManyWithoutCreatorNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   verificationOtps?: Prisma.EmailVerificationOtpUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -689,6 +829,11 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   workspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatorNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   verificationOtps?: Prisma.EmailVerificationOtpUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -705,6 +850,11 @@ export type UserCreateWithoutRefreshTokensInput = {
   workspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatorInput
   memberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   verificationOtps?: Prisma.EmailVerificationOtpCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -721,6 +871,11 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   workspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatorInput
   memberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   verificationOtps?: Prisma.EmailVerificationOtpUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -753,6 +908,11 @@ export type UserUpdateWithoutRefreshTokensInput = {
   workspaces?: Prisma.WorkspaceUpdateManyWithoutCreatorNestedInput
   memberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   verificationOtps?: Prisma.EmailVerificationOtpUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -769,6 +929,11 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   workspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatorNestedInput
   memberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   verificationOtps?: Prisma.EmailVerificationOtpUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutVerificationOtpsInput = {
@@ -785,6 +950,11 @@ export type UserCreateWithoutVerificationOtpsInput = {
   workspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatorInput
   memberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutVerificationOtpsInput = {
@@ -801,6 +971,11 @@ export type UserUncheckedCreateWithoutVerificationOtpsInput = {
   workspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatorInput
   memberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutVerificationOtpsInput = {
@@ -833,6 +1008,11 @@ export type UserUpdateWithoutVerificationOtpsInput = {
   workspaces?: Prisma.WorkspaceUpdateManyWithoutCreatorNestedInput
   memberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerificationOtpsInput = {
@@ -849,6 +1029,511 @@ export type UserUncheckedUpdateWithoutVerificationOtpsInput = {
   workspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatorNestedInput
   memberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutTasksInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpCreateNestedManyWithoutUserInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutTasksInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedCreateNestedManyWithoutUserInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
+}
+
+export type UserUpsertWithoutTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTasksInput, Prisma.UserUncheckedUpdateWithoutTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTasksInput, Prisma.UserUncheckedUpdateWithoutTasksInput>
+}
+
+export type UserUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUpdateManyWithoutUserNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedUpdateManyWithoutUserNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutTaskActivitiesInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  taskLinks?: Prisma.TaskLinkCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutTaskActivitiesInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  taskLinks?: Prisma.TaskLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutTaskActivitiesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskActivitiesInput, Prisma.UserUncheckedCreateWithoutTaskActivitiesInput>
+}
+
+export type UserUpsertWithoutTaskActivitiesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskActivitiesInput, Prisma.UserUncheckedUpdateWithoutTaskActivitiesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskActivitiesInput, Prisma.UserUncheckedCreateWithoutTaskActivitiesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskActivitiesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskActivitiesInput, Prisma.UserUncheckedUpdateWithoutTaskActivitiesInput>
+}
+
+export type UserUpdateWithoutTaskActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  taskLinks?: Prisma.TaskLinkUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  taskLinks?: Prisma.TaskLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutTaskLinksInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutUserInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutTaskLinksInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutUserInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutTaskLinksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskLinksInput, Prisma.UserUncheckedCreateWithoutTaskLinksInput>
+}
+
+export type UserUpsertWithoutTaskLinksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskLinksInput, Prisma.UserUncheckedUpdateWithoutTaskLinksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskLinksInput, Prisma.UserUncheckedCreateWithoutTaskLinksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskLinksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskLinksInput, Prisma.UserUncheckedUpdateWithoutTaskLinksInput>
+}
+
+export type UserUpdateWithoutTaskLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutUserNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutUserNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutFinanceTransactionsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutFinanceTransactionsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutFinanceTransactionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFinanceTransactionsInput, Prisma.UserUncheckedCreateWithoutFinanceTransactionsInput>
+}
+
+export type UserUpsertWithoutFinanceTransactionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFinanceTransactionsInput, Prisma.UserUncheckedUpdateWithoutFinanceTransactionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFinanceTransactionsInput, Prisma.UserUncheckedCreateWithoutFinanceTransactionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFinanceTransactionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFinanceTransactionsInput, Prisma.UserUncheckedUpdateWithoutFinanceTransactionsInput>
+}
+
+export type UserUpdateWithoutFinanceTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFinanceTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeSubWalletAllocations?: Prisma.FinanceSubWalletAllocationUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutFinanceSubWalletAllocationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutFinanceSubWalletAllocationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  googleId?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan?: $Enums.SubscriptionPlan
+  proExpiresAt?: Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatorInput
+  memberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutUserInput
+  taskLinks?: Prisma.TaskLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutFinanceSubWalletAllocationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFinanceSubWalletAllocationsInput, Prisma.UserUncheckedCreateWithoutFinanceSubWalletAllocationsInput>
+}
+
+export type UserUpsertWithoutFinanceSubWalletAllocationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFinanceSubWalletAllocationsInput, Prisma.UserUncheckedUpdateWithoutFinanceSubWalletAllocationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFinanceSubWalletAllocationsInput, Prisma.UserUncheckedCreateWithoutFinanceSubWalletAllocationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFinanceSubWalletAllocationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFinanceSubWalletAllocationsInput, Prisma.UserUncheckedUpdateWithoutFinanceSubWalletAllocationsInput>
+}
+
+export type UserUpdateWithoutFinanceSubWalletAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFinanceSubWalletAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.EnumSubscriptionPlanFieldUpdateOperationsInput | $Enums.SubscriptionPlan
+  proExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatorNestedInput
+  memberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationOtps?: Prisma.EmailVerificationOtpUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutUserNestedInput
+  taskLinks?: Prisma.TaskLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  financeTransactions?: Prisma.FinanceTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 
@@ -861,6 +1546,11 @@ export type UserCountOutputType = {
   memberships: number
   refreshTokens: number
   verificationOtps: number
+  tasks: number
+  taskActivities: number
+  taskLinks: number
+  financeTransactions: number
+  financeSubWalletAllocations: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -868,6 +1558,11 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
   refreshTokens?: boolean | UserCountOutputTypeCountRefreshTokensArgs
   verificationOtps?: boolean | UserCountOutputTypeCountVerificationOtpsArgs
+  tasks?: boolean | UserCountOutputTypeCountTasksArgs
+  taskActivities?: boolean | UserCountOutputTypeCountTaskActivitiesArgs
+  taskLinks?: boolean | UserCountOutputTypeCountTaskLinksArgs
+  financeTransactions?: boolean | UserCountOutputTypeCountFinanceTransactionsArgs
+  financeSubWalletAllocations?: boolean | UserCountOutputTypeCountFinanceSubWalletAllocationsArgs
 }
 
 /**
@@ -908,6 +1603,41 @@ export type UserCountOutputTypeCountVerificationOtpsArgs<ExtArgs extends runtime
   where?: Prisma.EmailVerificationOtpWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskActivityWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskLinkWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFinanceTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FinanceTransactionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFinanceSubWalletAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FinanceSubWalletAllocationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -924,6 +1654,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>
   verificationOtps?: boolean | Prisma.User$verificationOtpsArgs<ExtArgs>
+  tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
+  taskActivities?: boolean | Prisma.User$taskActivitiesArgs<ExtArgs>
+  taskLinks?: boolean | Prisma.User$taskLinksArgs<ExtArgs>
+  financeTransactions?: boolean | Prisma.User$financeTransactionsArgs<ExtArgs>
+  financeSubWalletAllocations?: boolean | Prisma.User$financeSubWalletAllocationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -972,6 +1707,11 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>
   verificationOtps?: boolean | Prisma.User$verificationOtpsArgs<ExtArgs>
+  tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
+  taskActivities?: boolean | Prisma.User$taskActivitiesArgs<ExtArgs>
+  taskLinks?: boolean | Prisma.User$taskLinksArgs<ExtArgs>
+  financeTransactions?: boolean | Prisma.User$financeTransactionsArgs<ExtArgs>
+  financeSubWalletAllocations?: boolean | Prisma.User$financeSubWalletAllocationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -984,6 +1724,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     memberships: Prisma.$WorkspaceMemberPayload<ExtArgs>[]
     refreshTokens: Prisma.$RefreshTokenPayload<ExtArgs>[]
     verificationOtps: Prisma.$EmailVerificationOtpPayload<ExtArgs>[]
+    tasks: Prisma.$TaskPayload<ExtArgs>[]
+    taskActivities: Prisma.$TaskActivityPayload<ExtArgs>[]
+    taskLinks: Prisma.$TaskLinkPayload<ExtArgs>[]
+    financeTransactions: Prisma.$FinanceTransactionPayload<ExtArgs>[]
+    financeSubWalletAllocations: Prisma.$FinanceSubWalletAllocationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1394,6 +2139,11 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   refreshTokens<T extends Prisma.User$refreshTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$refreshTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   verificationOtps<T extends Prisma.User$verificationOtpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verificationOtpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailVerificationOtpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tasks<T extends Prisma.User$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskActivities<T extends Prisma.User$taskActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskLinks<T extends Prisma.User$taskLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  financeTransactions<T extends Prisma.User$financeTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$financeTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  financeSubWalletAllocations<T extends Prisma.User$financeSubWalletAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$financeSubWalletAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceSubWalletAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1919,6 +2669,126 @@ export type User$verificationOtpsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.EmailVerificationOtpScalarFieldEnum | Prisma.EmailVerificationOtpScalarFieldEnum[]
+}
+
+/**
+ * User.tasks
+ */
+export type User$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * User.taskActivities
+ */
+export type User$taskActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskActivity
+   */
+  select?: Prisma.TaskActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskActivity
+   */
+  omit?: Prisma.TaskActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskActivityInclude<ExtArgs> | null
+  where?: Prisma.TaskActivityWhereInput
+  orderBy?: Prisma.TaskActivityOrderByWithRelationInput | Prisma.TaskActivityOrderByWithRelationInput[]
+  cursor?: Prisma.TaskActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskActivityScalarFieldEnum | Prisma.TaskActivityScalarFieldEnum[]
+}
+
+/**
+ * User.taskLinks
+ */
+export type User$taskLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskLink
+   */
+  select?: Prisma.TaskLinkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskLink
+   */
+  omit?: Prisma.TaskLinkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskLinkInclude<ExtArgs> | null
+  where?: Prisma.TaskLinkWhereInput
+  orderBy?: Prisma.TaskLinkOrderByWithRelationInput | Prisma.TaskLinkOrderByWithRelationInput[]
+  cursor?: Prisma.TaskLinkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskLinkScalarFieldEnum | Prisma.TaskLinkScalarFieldEnum[]
+}
+
+/**
+ * User.financeTransactions
+ */
+export type User$financeTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinanceTransaction
+   */
+  select?: Prisma.FinanceTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinanceTransaction
+   */
+  omit?: Prisma.FinanceTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceTransactionInclude<ExtArgs> | null
+  where?: Prisma.FinanceTransactionWhereInput
+  orderBy?: Prisma.FinanceTransactionOrderByWithRelationInput | Prisma.FinanceTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.FinanceTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FinanceTransactionScalarFieldEnum | Prisma.FinanceTransactionScalarFieldEnum[]
+}
+
+/**
+ * User.financeSubWalletAllocations
+ */
+export type User$financeSubWalletAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinanceSubWalletAllocation
+   */
+  select?: Prisma.FinanceSubWalletAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinanceSubWalletAllocation
+   */
+  omit?: Prisma.FinanceSubWalletAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceSubWalletAllocationInclude<ExtArgs> | null
+  where?: Prisma.FinanceSubWalletAllocationWhereInput
+  orderBy?: Prisma.FinanceSubWalletAllocationOrderByWithRelationInput | Prisma.FinanceSubWalletAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.FinanceSubWalletAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FinanceSubWalletAllocationScalarFieldEnum | Prisma.FinanceSubWalletAllocationScalarFieldEnum[]
 }
 
 /**
